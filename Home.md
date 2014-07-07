@@ -20,19 +20,19 @@ The device has dual port ethernet, lcd screen, gpio buttons, usb 2.0 (2 rear) & 
 * UART on the 3.3V output on the board see pinout.png in the repository for RX,TX,GND pins
 
 ###how to compile a kernel:
-just download a mainline kernel 3.15 or 3.16
-add the git dts to the arch/arm/boot/dts folder
-add the dts file as a dtb into the Makefile in the same folder
-apply the git ix4-300d_defconfig as .config in the kernel path
-make zImage (or cross compil it)
-then copy the bb.sh and adapt it to your path, it will generate a uImage file which can be used by the firmware u-boot
+* just download a mainline kernel 3.15 or 3.16
+* add the git dts to the arch/arm/boot/dts folder
+* add the dts file as a dtb into the Makefile in the same folder
+* apply the git ix4-300d_defconfig as .config in the kernel path
+* make zImage (or cross compil it)
+* then copy the bb.sh and adapt it to your path, it will generate a uImage file which can be used by the firmware u-boot
 
 ###booting from USB:
-format a flash USB with 2 partition one VFAT big enough for a kernel 10-20Mb, one with a bootstrap linux a ext2,3 or 4
-connect UART to the lenovo
-hit a key to stop auto boot
-then on the promt you can boot by typing:
-usb reset;fatload usb 0:1 $loadaddr zImage;setenv bootargs $console $mtdparts root=/dev/sdb2 rw; bootm $loadaddr; PLEASE NOTE this line is very specific to boting the lenovo with 1 drive connected on sata and USB key pluged in on the rear upper usb port (I was neither able to boot with a USB onnly with no sata drive connected, nor using the second USB or front USB connector) PLEASE NOTE that the original firmware is a quite complete u-boot version with tft, nand, fat, ubi etc... boot support, you can look into u-boot documentation PLEASE NOTE lenovo is making the u-boot and kernel source/patch they use available as part of the GPL
+* format a flash USB with 2 partition one VFAT big enough for a kernel 10-20Mb, one with a bootstrap linux a ext2,3 or 4
+* connect UART to the lenovo
+* hit a key to stop auto boot
+* then on the promt you can boot by typing:
+* usb reset;fatload usb 0:1 $loadaddr zImage;setenv bootargs $console $mtdparts root=/dev/sdb2 rw; bootm $loadaddr; **PLEASE NOTE** this line is very specific to boting the lenovo with 1 drive connected on sata and USB key pluged in on the rear upper usb port (I was neither able to boot with a USB onnly with no sata drive connected, nor using the second USB or front USB connector) PLEASE NOTE that the original firmware is a quite complete u-boot version with tft, nand, fat, ubi etc... boot support, you can look into u-boot documentation PLEASE NOTE lenovo is making the u-boot and kernel source/patch they use available as part of the GPL
 
 ###Using led:
 since all leds are gpio-led ocnfigured you can use all the standard linux gpio-led interface and triggers (see /sys/class/led)
