@@ -37,7 +37,7 @@ The device has dual port ethernet, lcd screen, gpio buttons, usb 2.0 (2 rear) & 
 ###Using led:
 since all leds are gpio-led ocnfigured you can use all the standard linux gpio-led interface and triggers (see /sys/class/led)
 
-###Controling brightness:
+###Controlling brightness:
 the whole front panel brightness (includng lcd and all leds) are pwm brightness crontoled through pwm3 on the i2C (see /sys/class/i2c-0/0-0ée/pwm3 where you can simply cat 0..255 > pwm3))
 
 ###Checking temperature:
@@ -50,4 +50,4 @@ fan is controlled though i2C using pwm1 NOTE: the original fan is quite noisy, c
 The lcd is a 128x64 pixel monchrome lcd drivers through RS, E, RW, S, and 8 bit gpio. I was able to code a ery light alpha driver for the kernel tha allow graphics and ascii display cat /dev/lcm give you the syntax for wriiting to the device
 
 ### power-off:
-The current DTS include the handling of the poweroff by pulling up GPIO24. This works except the orion watchdog doesn't seems to be disabled and therefore reboots the nas instead of stoping it. One workarounf is not to compil watchdog support in the kernel this way you can shutdown the nas. I was not lucky with watchdog service or systemd disabling teh watchdog by clsing the /dev/watchdog file, even though the CONFIG_WATCHDOG_?OWAYOUT is n...
+The current DTS include the handling of the poweroff by pulling up GPIO24. But there is still something to be done here, since on the firmware kernel, with same debian system, it does halt the system, although with mainline kernel it reboot the system, I though it was watchdog related, but it is not, there must be a reg set by firmware kernel that setup either reboot or halt for this gpio.
