@@ -50,4 +50,4 @@ fan is controlled though i2C using pwm1 NOTE: the original fan is quite noisy, c
 The lcd is a 128x64 pixel monchrome lcd drivers through RS, E, RW, S, and 8 bit gpio. I was able to code a ery light alpha driver for the kernel tha allow graphics and ascii display cat /dev/lcm give you the syntax for wriiting to the device
 
 ### power-off:
-The current DTS include the handling of the poweroff by pulling up GPIO24. But there is still something to be done here, since on the firmware kernel, with same debian system, it does halt the system, although with mainline kernel it reboot the system, I though it was watchdog related, but it is not, there must be a reg set by firmware kernel that setup either reboot or halt for this gpio.
+The current DTS include the handling of the poweroff by pulling up GPIO24. Yet the nas look at eth phy status to decide on wether to reboot or halt the system. Since the neta driver only initialize eth phy when used, It took me ages to understand the difference with original firmware, in the end just configure BOTH eth phy at boot and power down just works ! (I did a static inet setting to 169.254.x.x ip)
