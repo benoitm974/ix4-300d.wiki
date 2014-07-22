@@ -18,7 +18,7 @@ The device has dual port ethernet, lcd screen, gpio buttons, usb 2.0 (2 rear) & 
 * gpio-poweroff setup yet it does reboot instead of halt :( TODO track why and what to set for PIN24/MPP24 to halt instead or reboot the system
 * the integrated LCD is a gpio 8-bit 128x64 monchrome GLCD, in this projet is a small driver that create a /dev/lcm device to right byte graphics or ascii text to it.
 * UART on the 3.3V output on the board see pinout.png in the repository for RX,TX,GND pins
-Edit 22/07: added nand definition in dts file manageable from linux mtd-utils
+* Edit 22/07: added nand definition in dts file manageable from linux mtd-utils
 
 ###how to compile a kernel:
 * just download a mainline kernel 3.15 or 3.16
