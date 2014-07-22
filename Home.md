@@ -37,9 +37,9 @@ Edit 22/07: added nand definition in dts file manageable from linux mtd-utils
 
 ###Booting from nand
 through serial line:
-tftp uImage
-nand erase 0x120000 0x400000
-nand write.e $loadaddr 0x120000 0x400000
+* tftp uImage
+* nand erase 0x120000 0x400000
+* nand write.e $loadaddr 0x120000 0x400000
 
 ###Using led:
 since all leds are gpio-led ocnfigured you can use all the standard linux gpio-led interface and triggers (see /sys/class/led)
