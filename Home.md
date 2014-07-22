@@ -18,6 +18,7 @@ The device has dual port ethernet, lcd screen, gpio buttons, usb 2.0 (2 rear) & 
 * gpio-poweroff setup yet it does reboot instead of halt :( TODO track why and what to set for PIN24/MPP24 to halt instead or reboot the system
 * the integrated LCD is a gpio 8-bit 128x64 monchrome GLCD, in this projet is a small driver that create a /dev/lcm device to right byte graphics or ascii text to it.
 * UART on the 3.3V output on the board see pinout.png in the repository for RX,TX,GND pins
+Edit 22/07: added nand definition in dts file manageable from linux mtd-utils
 
 ###how to compile a kernel:
 * just download a mainline kernel 3.15 or 3.16
@@ -33,6 +34,12 @@ The device has dual port ethernet, lcd screen, gpio buttons, usb 2.0 (2 rear) & 
 * hit a key to stop auto boot
 * then on the promt you can boot by typing:
 * usb reset;fatload usb 0:1 $loadaddr zImage;setenv bootargs $console $mtdparts root=/dev/sdb2 rw; bootm $loadaddr; **PLEASE NOTE** this line is very specific to boting the lenovo with 1 drive connected on sata and USB key pluged in on the rear upper usb port (I was neither able to boot with a USB onnly with no sata drive connected, nor using the second USB or front USB connector) PLEASE NOTE that the original firmware is a quite complete u-boot version with tft, nand, fat, ubi etc... boot support, you can look into u-boot documentation PLEASE NOTE lenovo is making the u-boot and kernel source/patch they use available as part of the GPL
+
+###Booting from nand
+through serial line:
+tftp uImage
+nand erase 0x120000 0x400000
+nand write.e $loadaddr 0x120000 0x400000
 
 ###Using led:
 since all leds are gpio-led ocnfigured you can use all the standard linux gpio-led interface and triggers (see /sys/class/led)
