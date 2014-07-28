@@ -21,6 +21,8 @@ The device has dual port ethernet, lcd screen, gpio buttons, usb 2.0 (2 rear) & 
 * Edit 22/07: added nand definition in dts file manageable from linux mtd-utils
 
 ###how to compile a kernel:
+Edit 28/07/14: the DTS was submited for 3.17 mainline ! thanks to the linux MVebu team Jason, Russel, Andrew & Arnd...
+for now:
 * just download a mainline kernel 3.15 or 3.16
 * add the git dts to the arch/arm/boot/dts folder
 * add the dts file as a dtb into the Makefile in the same folder
@@ -42,7 +44,7 @@ through serial line:
 * nand write.e $loadaddr 0x120000 0x400000
 
 ###Using led:
-since all leds are gpio-led ocnfigured you can use all the standard linux gpio-led interface and triggers (see /sys/class/led)
+since all leds are gpio-led ocnfigured you can use all the standard linux gpio-led interface and triggers (see /sys/class/led). The hdd led needs mv_sata patch available on Internet.
 
 ###Controlling brightness:
 the whole front panel brightness (includng lcd and all leds) are pwm brightness crontoled through pwm3 on the i2C (see /sys/class/i2c-0/0-0ée/pwm3 where you can simply cat 0..255 > pwm3))
@@ -51,7 +53,7 @@ the whole front panel brightness (includng lcd and all leds) are pwm brightness 
 the hmon0 & hmon1 contains sensors and temps value for differents part of the nas.
 
 ###Controlling fans:
-fan is controlled though i2C using pwm1 NOTE: the original fan is quite noisy, compared to some noctua or other quality brand you can found, I've swicth mine to a 92mm PWM notcua one with great gain from a noise perspecitive
+fan is controlled though i2C using pwm1 NOTE: the original fan is quite noisy, compared to some noctua or other quality brand you can found, I've swicth mine to a 92mm PWM notcua one with great gain from a noise perspecitive. The automatic pwm works out of the box.
 
 ###lcd screen:
 The lcd is a 128x64 pixel monchrome lcd drivers through RS, E, RW, S, and 8 bit gpio. I was able to code a ery light alpha driver for the kernel tha allow graphics and ascii display cat /dev/lcm give you the syntax for wriiting to the device
