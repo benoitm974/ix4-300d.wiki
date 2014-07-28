@@ -24,8 +24,7 @@ The device has dual port ethernet, lcd screen, gpio buttons, usb 2.0 (2 rear) & 
 Edit 28/07/14: the DTS was submited for 3.17 mainline ! thanks to the linux MVebu team Jason, Russel, Andrew & Arnd...
 for now:
 * just download a mainline kernel 3.15 or 3.16
-* add the git dts to the arch/arm/boot/dts folder
-* add the dts file as a dtb into the Makefile in the same folder
+* patch the kernel with *.patch from git
 * apply the git ix4-300d_defconfig as .config in the kernel path
 * make zImage (or cross compil it)
 * then copy the bb.sh and adapt it to your path, it will generate a uImage file which can be used by the firmware u-boot
