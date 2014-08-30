@@ -21,6 +21,7 @@ The device has dual port ethernet, lcd screen, gpio buttons, usb 2.0 (2 rear) & 
 * Edit 22/07: added nand definition in dts file manageable from linux mtd-utils
 
 ###how to compile a kernel:
+Edit 30/08/14: the Device tree is now part of the 3.17 mainline, so simply git the current 3.17 git and compil your dts !
 Edit 28/07/14: the DTS was submited for 3.17 mainline ! thanks to the linux MVebu team Jason, Russel, Andrew & Arnd...
 for now:
 * just download a mainline kernel 3.15 or 3.16
