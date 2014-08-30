@@ -56,6 +56,7 @@ echo 1 > /sys/class/leds/ix4-300d\:sysfail\:red/brightness
 
 ###Controlling brightness:
 the whole front panel brightness (includng lcd and all leds) are pwm brightness crontoled through pwm3 on the i2C (see /sys/class/i2c-0/0-0ée/pwm3 where you can simply cat 0..255 > pwm3))
+ 
  # dim the lights
 echo 30 > /sys/class/i2c-adapter/i2c-0/0-002e/pwm3
 
@@ -69,16 +70,16 @@ fan is controlled though i2C using pwm1 NOTE: the original fan is quite noisy, c
 
 My compromise is (keeping the HDD <42°C, case <32°C & CPU<63°C):
  # auto PWM for fan speed
-#only react to cpu temp & auto pwm
+ #only react to cpu temp & auto pwm
 echo 1 > /sys/class/i2c-adapter/i2c-0/0-002e/pwm1_auto_channels_temp
 echo 2 > /sys/class/i2c-adapter/i2c-0/0-002e/pwm1_enable
-# min temp for pwm start
+ # min temp for pwm start
 echo 57000 > /sys/class/i2c-adapter/i2c-0/0-002e/temp1_auto_point1_temp
-# max temp for pwm
+ # max temp for pwm
 echo 90000 > /sys/class/i2c-adapter/i2c-0/0-002e/temp1_auto_point2_temp
-#pwm start
+ #pwm start
 echo 75 > /sys/class/i2c-adapter/i2c-0/0-002e/pwm1_auto_point1_pwm
-#pwm max
+ #pwm max
 echo 180 > /sys/class/i2c-adapter/i2c-0/0-002e/pwm1_auto_point2_pwm
 
 ###lcd screen:
