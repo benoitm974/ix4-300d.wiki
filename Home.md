@@ -35,13 +35,19 @@ for now:
 * connect UART to the lenovo
 * hit a key to stop auto boot
 * then on the promt you can boot by typing:
-* usb reset;fatload usb 0:1 $loadaddr zImage;setenv bootargs $console $mtdparts root=/dev/sdb2 rw; bootm $loadaddr; **PLEASE NOTE** this line is very specific to boting the lenovo with 1 drive connected on sata and USB key pluged in on the rear upper usb port (I was neither able to boot with a USB onnly with no sata drive connected, nor using the second USB or front USB connector) PLEASE NOTE that the original firmware is a quite complete u-boot version with tft, nand, fat, ubi etc... boot support, you can look into u-boot documentation PLEASE NOTE lenovo is making the u-boot and kernel source/patch they use available as part of the GPL
+* usb reset;fatload usb 0:1 $loadaddr zImage;setenv bootargs $console $mtdparts root=/dev/sdb2 rw; bootm $loadaddr; 
 
-###Booting from nand
+**PLEASE NOTE** this line is very specific to boting the lenovo with 1 drive connected on sata and USB key pluged in on the rear upper usb port (I was neither able to boot with a USB onnly with no sata drive connected, nor using the second USB or front USB connector) 
+
+**PLEASE NOTE** that the original firmware is a quite complete u-boot version with tft, nand, fat, ubi etc... boot support, you can look into u-boot documentation 
+
+**PLEASE NOTE** lenovo is making the u-boot and kernel source/patch they use available as part of the GPL
+
+###Flashing for booting custom kernel from nand
 through serial line:
-* tftp uImage
-* nand erase 0x120000 0x400000
-* nand write.e $loadaddr 0x120000 0x400000
+* tftp uImage -> this should load your kernel from you TFTP server, only proceed if this step is OK
+* nand erase 0x120000 0x400000 -> this erase the nand from now you no more have kernel on nand
+* nand write.e $loadaddr 0x120000 0x400000 -> this flash the custom kernel loaded at first line
 
 ###Using led:
 since all leds are gpio-led ocnfigured you can use all the standard linux gpio-led interface and triggers (see /sys/class/led). The hdd led needs mv_sata patch available on Internet.
