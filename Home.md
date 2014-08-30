@@ -51,15 +51,35 @@ through serial line:
 
 ###Using led:
 since all leds are gpio-led ocnfigured you can use all the standard linux gpio-led interface and triggers (see /sys/class/led). The hdd led needs mv_sata patch available on Internet.
+ex:
+echo 1 > /sys/class/leds/ix4-300d\:sysfail\:red/brightness
 
 ###Controlling brightness:
 the whole front panel brightness (includng lcd and all leds) are pwm brightness crontoled through pwm3 on the i2C (see /sys/class/i2c-0/0-0ée/pwm3 where you can simply cat 0..255 > pwm3))
+# dim the lights
+echo 30 > /sys/class/i2c-adapter/i2c-0/0-002e/pwm3
 
 ###Checking temperature:
 the hmon0 & hmon1 contains sensors and temps value for differents part of the nas.
+or you can reach the i2c, ex for cpu:
+echo "scale=0; `cat /sys/class/i2c-adapter/i2c-0/0-002e/temp1_input`/1000" | bc
 
 ###Controlling fans:
 fan is controlled though i2C using pwm1 NOTE: the original fan is quite noisy, compared to some noctua or other quality brand you can found, I've swicth mine to a 92mm PWM notcua one with great gain from a noise perspecitive. The automatic pwm works out of the box.
+
+My compromise is (keeping the HDD <42°C, case <32°C & CPU<63°C):
+# auto PWM for fan speed
+#only react to cpu temp & auto pwm
+echo 1 > /sys/class/i2c-adapter/i2c-0/0-002e/pwm1_auto_channels_temp
+echo 2 > /sys/class/i2c-adapter/i2c-0/0-002e/pwm1_enable
+# min temp for pwm start
+echo 57000 > /sys/class/i2c-adapter/i2c-0/0-002e/temp1_auto_point1_temp
+# max temp for pwm
+echo 90000 > /sys/class/i2c-adapter/i2c-0/0-002e/temp1_auto_point2_temp
+#pwm start
+echo 75 > /sys/class/i2c-adapter/i2c-0/0-002e/pwm1_auto_point1_pwm
+#pwm max
+echo 180 > /sys/class/i2c-adapter/i2c-0/0-002e/pwm1_auto_point2_pwm
 
 ###lcd screen:
 The lcd is a 128x64 pixel monchrome lcd drivers through RS, E, RW, S, and 8 bit gpio. I was able to code a ery light alpha driver for the kernel tha allow graphics and ascii display cat /dev/lcm give you the syntax for wriiting to the device
