@@ -6,6 +6,17 @@ Lenovo ix4-300d is a small 4 bay NAS based on armada XP dual core 78230 armv7 cp
 
 The device has dual port ethernet, lcd screen, gpio buttons, usb 2.0 (2 rear) & 3.0 (1 front)
 
+## Chips used in the NAS
+* CPU: Marvell xxxxxx (identifies as `Marvell PJ4Bv7 Processor rev 2 (v7l)`)
+* Flash: K9K8G08U0E Samsung 8 GBit = 1GByte SLC flash (48-pin TSOP-1)
+* RAM: 2x Nanya NT5CB128M16FP-DI DDR3 SDRAM, 2 GBit = 256 MBit each, total 1 GByte
+* SATA chipset: Marvell 88SX7042-BDU1
+* Ethernet PHY: 2x Marvell 88E1318-NNB2 GBit Ethernet
+* USB 3.0: Renesas D720200AF1 PCI-E controller, serving the front port (back port
+* RTC: NXP 8563T (identifies to Linux as pcf8563), at I2C address 0-0051
+* Fan/LED brightness control and monitor: ADT7473ARQZ, at I2C address 0-002e (identifies to Linux as adt7473)
+* LED control for front panel: NXP 74HC165D (according to devicetree it's connected to the SPI bus, but does not appear in /proc/sys/bus/spi). Controls power, sys, sys-fail and hdd-fail LEDs; the hdd LED is controlled by a CPU GPIO instead. 
+
 ##what is supported so far:
 
 * full armada xp cpu feature from mvebu linux mainline
