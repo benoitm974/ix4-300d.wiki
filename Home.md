@@ -9,7 +9,7 @@ The device has dual port ethernet, lcd screen, gpio buttons, usb 2.0 (2 rear) & 
 ## Chips used in the NAS
 * CPU: Marvell xxxxxx (identifies as `Marvell PJ4Bv7 Processor rev 2 (v7l)`)
 * Flash: K9K8G08U0E Samsung 8 GBit = 1GByte SLC flash (48-pin TSOP-1)
-* RAM: 2x Nanya NT5CB128M16FP-DI DDR3 SDRAM, 2 GBit = 256 MBit each, total 1 GByte
+* RAM: 2x Nanya NT5CB128M16FP-DI DDR3 SDRAM, 2 GBit = 256 MByte each, total 512MB
 * SATA chipset: Marvell 88SX7042-BDU1
 * Ethernet PHY: 2x Marvell 88E1318-NNB2 GBit Ethernet
 * USB 3.0: Renesas D720200AF1 PCI-E controller, serving the front port (back port
