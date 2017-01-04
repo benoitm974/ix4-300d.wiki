@@ -17,7 +17,8 @@ The device has dual port ethernet, lcd screen, gpio buttons, usb 2.0 (2 rear) & 
 * 74hc164 8-shift as gpio extender for power, sysfail, sys, hddfail gpio-led (note hdd led is gpio independant)
 * gpio-poweroff setup yet it requires that both ethernet phy are configured at least once.
 * the integrated LCD is a gpio 8-bit 128x64 monchrome GLCD, in this projet is a small driver that create a /dev/lcm device to right byte graphics or ascii text to it.
-* UART on the 3.3V output on the board see pinout.png in the repository for RX,TX,GND pins
+* UART on connector CN9 (four pins, outer side of board) provides Vcc at pin 1 (marked). Connect Pin 2 to the RX pin of your serial adapter, Pin 3 is GND and Pin 4 is TX. Connection parameters are 115200/8N1. Vcc can be controlled by the adjacent JP1 (pin 1 marked); bridging 1/2 provides 3V3, bridging 2/3 provides 5V - but beware that this does NOT change the I/O voltage.
+* JTAG may be at the pad U39 on the inner side of the board (above SATA bay 3 connector), but is not really accessible when the board is installed in the cage. Needs more research.
 * Edit 22/07: added nand definition in dts file manageable from linux mtd-utils
 
 ###how to compile a kernel:
