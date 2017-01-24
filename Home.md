@@ -38,7 +38,7 @@ Edit 28/07/14: the DTS was submited for 3.17 mainline ! thanks to the linux MVeb
 for now:
 * just download a mainline kernel 3.15 or 3.16
 * patch the kernel with *.patch from git
-* apply the git ix4-300d_defconfig as .config in the kernel path
+* apply the git ix4-300d_defconfig as .config in the kernel path (for debian jessie enable CONFIG_DEVTMPFS and CONFIG_CGROUPS in the config)
 * make zImage (or cross compil it)
 * then copy the bb.sh and adapt it to your path, it will generate a uImage file which can be used by the firmware u-boot
 
@@ -47,9 +47,9 @@ for now:
 * connect UART to the lenovo
 * hit a key to stop auto boot
 * then on the promt you can boot by typing:
-* usb reset;fatload usb 0:1 $loadaddr zImage;setenv bootargs $console $mtdparts root=/dev/sdb2 rw; bootm $loadaddr; 
+* usb reset;fatload usb 0:1 $loadaddr uImage;setenv bootargs $console $mtdparts root=/dev/sda2 rw rootdelay=10; bootm $loadaddr; 
 
-**PLEASE NOTE** this line is very specific to boting the lenovo with 1 drive connected on sata and USB key pluged in on the rear upper usb port (I was neither able to boot with a USB onnly with no sata drive connected, nor using the second USB or front USB connector) 
+**PLEASE NOTE** this line is very specific to booting the lenovo with USB key plugged in on the rear upper usb port (I was not able to boot using the second USB or front USB connector) 
 
 **PLEASE NOTE** that the original firmware is a quite complete u-boot version with tft, nand, fat, ubi etc... boot support, you can look into u-boot documentation 
 
